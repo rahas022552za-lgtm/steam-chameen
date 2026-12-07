@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="th">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบเช็คชื่อนักเรียน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root{--ink:#172c45;--muted:#6c7d90;--blue:#345bdb;--blue-light:#edf2ff;--pink:#c85086;--pink-light:#fff0f6;--line:#e6ebf1;--bg:#f7f8f5;--green:#20845d;--shadow:0 16px 45px rgba(32,52,77,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Prompt",sans-serif;font-size:14px}button,input,select{font-family:"Prompt",sans-serif}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9bb4ff;outline-offset:2px}
+    .shell{max-width:1160px;margin:auto;padding:28px 28px 72px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:38px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}.brand-icon{display:grid;place-items:center;width:42px;height:42px;background:var(--blue);color:white;border-radius:13px}.brand-icon svg{width:22px}.top-note{color:var(--muted);font-size:12px}.eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}h1{font-size:clamp(30px,4vw,47px);line-height:1.25;letter-spacing:-.04em;margin:0 0 12px}h2{font-size:22px;letter-spacing:-.025em;margin:0}h3{font-size:17px;margin:0}.lead{color:var(--muted);font-size:15px;line-height:1.8;margin:0}.hero{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:28px}.hero-art{width:120px;height:120px;border-radius:35px;background:#e9eeff;display:grid;place-items:center;transform:rotate(8deg);color:var(--blue);flex:none}.hero-art svg{width:58px;height:58px;transform:rotate(-8deg)}
+    .nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:30px 0 38px}.nav-card{border:1px solid var(--line);background:white;border-radius:22px;box-shadow:var(--shadow);padding:27px;text-align:left;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:150px;transition:transform .2s,box-shadow .2s}.nav-card:hover{transform:translateY(-3px);box-shadow:0 20px 45px rgba(32,52,77,.12)}.nav-card.primary{background:var(--blue);color:white;border-color:var(--blue)}.nav-title{font-size:23px;font-weight:700;display:block;margin-bottom:5px}.nav-desc{font-size:13px;opacity:.72;display:block}.nav-icon{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:rgba(255,255,255,.17);flex:none}.nav-card:not(.primary) .nav-icon{background:var(--blue-light);color:var(--blue)}.nav-icon svg{width:25px;height:25px}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:17px}.section-caption{font-size:13px;color:var(--muted);margin:4px 0 0}.student-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px}.gender-head{display:flex;align-items:center;gap:11px;margin-bottom:18px}.gender-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-weight:700;background:var(--blue-light);color:var(--blue)}.gender-mark.female{background:var(--pink-light);color:var(--pink)}.gender-head small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.form-row{display:flex;gap:9px}.field{width:100%;min-width:0;border:1px solid #dce3ed;border-radius:11px;padding:12px 13px;background:#fff;color:var(--ink);font-size:13px}.field-label{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:7px}.btn{border:0;border-radius:11px;background:var(--blue);color:white;padding:11px 17px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn svg{width:16px;height:16px}.btn.secondary{background:#edf1f7;color:var(--ink)}.btn.pink{background:var(--pink)}.btn.outline{background:white;color:var(--blue);border:1px solid #d8e1fb}.student-list{margin:17px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:7px}.student-list li{background:#f3f5f8;border-radius:8px;padding:5px 8px 5px 10px;color:#50627a;font-size:12px;display:inline-flex;align-items:center;gap:6px}.del-chip{border:0;background:transparent;color:#8995a3;padding:0 4px;line-height:1.1;font-size:15px;font-weight:700;border-radius:4px;display:inline-grid;place-items:center}.del-chip:hover{background:#fdecec;color:#b63f4a}.btn.danger-outline{background:white;color:#b63f4a;border:1px solid #f2cfd3}.empty-small{color:#98a3b0;font-size:12px;margin-top:14px}
+    .workspace-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.back{border:0;background:transparent;color:var(--muted);display:inline-flex;gap:7px;align-items:center;padding:8px 0;font-weight:600}.back svg{width:17px}.mode-tabs{display:flex;background:#eaeef4;padding:4px;border-radius:12px;gap:3px}.mode-tabs button{border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:9px;font-weight:600}.mode-tabs button.active{background:white;color:var(--blue);box-shadow:0 2px 7px #dae0e9}.page-intro{margin-bottom:23px}.controls{display:flex;align-items:end;flex-wrap:wrap;gap:14px;margin-bottom:20px}.control-group{min-width:180px}.segmented{display:flex;background:#f0f3f8;padding:4px;border-radius:11px;gap:3px}.segmented button{border:0;background:transparent;border-radius:8px;padding:9px 16px;color:var(--muted);font-weight:600;flex:1}.segmented button.active{background:var(--blue);color:white}.segmented button.active.female{background:var(--pink)}.control-group .field{height:44px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.badge{font-size:12px;background:#eef3ff;color:var(--blue);padding:6px 10px;border-radius:99px;font-weight:600}.hint{color:var(--muted);font-size:12px;margin:0 0 15px}.attendance-list{display:grid;gap:10px}.attendance-row{display:flex;justify-content:space-between;align-items:center;gap:15px;border:1px solid var(--line);border-radius:13px;padding:13px 15px}.person{display:flex;align-items:center;gap:11px;min-width:0}.avatar{width:36px;height:36px;border-radius:50%;background:var(--blue-light);color:var(--blue);display:grid;place-items:center;font-weight:700;flex:none}.avatar.female{background:var(--pink-light);color:var(--pink)}.person-name{font-weight:600;overflow-wrap:anywhere}.row-actions{display:flex;align-items:center;gap:9px}.row-actions select{width:132px}.save-row{min-width:80px}.saved{font-size:11px;color:var(--green)}
+    .summary-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:20px}.stat{padding:16px;border-radius:13px;background:#f6f8fc}.stat strong{display:block;font-size:25px;line-height:1.25}.stat span{color:var(--muted);font-size:12px}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;text-align:left}th,td{padding:13px 12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;font-weight:600;background:#f8f9fb}td{font-size:13px}tbody tr:last-child td{border-bottom:0}.empty{text-align:center;padding:40px 15px;color:var(--muted);border:1px dashed #d8e0ea;border-radius:13px}.notice{min-height:22px;margin:16px 0 0;font-size:13px;color:var(--green)}.notice.error{color:#b63f4a}.footer{margin-top:42px;padding-top:20px;border-top:1px solid var(--line);color:#8995a3;font-size:11px;line-height:1.7}.print-head{display:none}
+    .sheet-status{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:white;border:1px solid var(--line);font-size:12px;color:var(--muted);box-shadow:0 4px 12px rgba(32,52,77,.05)}.sheet-dot{width:8px;height:8px;border-radius:50%;background:#d97706}.sheet-dot.ok{background:var(--green)}.sheet-config{background:white;border:1px solid #d8e1fb;border-radius:18px;padding:18px 20px;margin-bottom:24px;box-shadow:var(--shadow)}.sheet-config p{margin:4px 0 12px;color:var(--muted);font-size:12px}
+    [hidden]{display:none!important}
+    @media(max-width:700px){.shell{padding:20px 16px 50px}.topbar{margin-bottom:30px}.top-note{display:none}.hero-art{width:75px;height:75px;border-radius:23px}.hero-art svg{width:35px;height:35px}.nav-grid,.student-grid{grid-template-columns:1fr}.nav-grid{gap:12px;margin:24px 0 31px}.nav-card{min-height:116px;padding:20px}.controls{display:grid;grid-template-columns:1fr 1fr}.control-group{min-width:0}.control-group.wide{grid-column:1/-1}.attendance-row{align-items:flex-start;flex-direction:column}.row-actions{width:100%}.row-actions select{flex:1;width:auto}.stat-grid{grid-template-columns:repeat(2,1fr)}.workspace-head{align-items:flex-start}.mode-tabs button{padding:8px 10px;font-size:12px}}
+    @media print{body{background:white;color:#111}.shell{max-width:none;padding:0}.topbar,.hero,.nav-grid,#home-view,#attendance-view,.workspace-head,.page-intro,.controls,.summary-top .btn,.footer,.notice,.sheet-config{display:none!important}#summary-view{display:block!important}.card{box-shadow:none;border:0;padding:0}.print-head{display:block;margin-bottom:20px}.summary-top{display:block}.stat{border:1px solid #ddd;background:white}table{min-width:0}th,td{border-color:#ddd}tr{break-inside:avoid}}
+  </style>
+  <style>@font-face{font-family:'YAFdJmA6sOY,0';src:url('https://font-public.canva.com/YAFdJmA6sOY/0/Prompt-Bold.6e8a08e3e83fbb4f57e7f8118cda.80a5ba4367bf60747034f2b904df060b.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'YADrvjt3J6s,0';src:url('https://font-public.canva.com/YADrvjt3J6s/0/horizon.c7c834b7fe209bdc0a30119a6b1d26ae.b3ebf62f8ff8ae950dea860d56c49d1b.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}</style>
+ </head>
+ <body>
+  <div class="shell">
+   <header class="topbar canva-header">
+    <div style="display:flex;align-items:center;gap:16px">
+     <span id="site-logo" class="canva-image" aria-label="STEAM logo" style="display:inline-flex;align-items:center;justify-content:center;width:92px;height:92px;flex:none;padding:0;border:3px solid #000000ff;background:#ffffffff;border-radius:50%;box-shadow:0 6px 18px rgba(52,91,219,.1);overflow:hidden">
+      <img id="site-logo-image" class="canva-image" src="logo.png" alt="STEAM logo" style="width:100%;height:100%;object-fit:cover" onerror="this.hidden=true;document.getElementById('logo-fallback').hidden=false">
+      <span id="logo-fallback" hidden style="color:#004aad;font-family:'YADrvjt3J6s,0','Prompt',sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em">STEAM</span>
+     </span>
+     <span class="canva-text" style="color:#004aad;font-size:25px;line-height:1.467;font-family:'YADrvjt3J6s,0','Prompt',sans-serif;font-weight:700;letter-spacing:.08em">STEAM</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+     <span class="sheet-status"><span id="sheet-dot" class="sheet-dot"></span><span id="sheet-status-text">กำลังตรวจสอบการเชื่อมต่อ...</span></span>
+     <button id="toggle-sheet-config" class="btn secondary" type="button" style="padding:8px 13px;font-size:12px"><i data-lucide="settings"></i> ตั้งค่า Google Sheet</button>
+    </div>
+   </header>
+
+   <section id="sheet-config-panel" class="sheet-config" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+     <h3>เชื่อมต่อ Google Sheets (Apps Script Web App URL)</h3>
+     <a href="https://docs.google.com/spreadsheets/d/1vbopbvMZvemkBgBPNnQWGHUa0iy3GxNrjcK2Ab-Iu18/edit" target="_blank" rel="noopener noreferrer" class="btn outline" style="padding:7px 12px;font-size:12px;text-decoration:none"><i data-lucide="external-link"></i> เปิด Google Sheet</a>
+    </div>
+    <p>เปิด Google Sheet &gt; ส่วนขยาย &gt; Apps Script แล้ววางโค้ดจากไฟล์ Code.gs จากนั้น Deploy เป็น Web App (Anyone) แล้วนำลิงก์มาวางด้านล่าง</p>
+    <form id="sheet-config-form" class="form-row">
+     <input id="sheet-url-input" class="field" type="url" placeholder="https://script.google.com/macros/s/.../exec" required>
+     <button id="sheet-url-save" class="btn" type="submit">เชื่อมต่อ</button>
+     <button id="sheet-url-refresh" class="btn outline" type="button"><i data-lucide="refresh-cw"></i> โหลดข้อมูล</button>
+    </form>
+   </section>
+
+   <main>
+    <section id="home-view" class="canva-section">
+     <div class="hero">
+      <div>
+       <p class="eyebrow">STUDENT ATTENDANCE</p>
+       <h1 style="color:#172c45;text-align:start;direction:ltr;letter-spacing:-0.04em;font-size:47px;line-height:1.25;font-family:'YAFdJmA6sOY,0','Prompt',sans-serif"><span style="font-weight:700">เช็คชื่อง่าย</span><br><span style="font-weight:700">ถูกใจอัลมัน</span></h1>
+       <p class="lead">เพิ่มรายชื่อนักเรียน บันทึกการเข้าเรียน และดูภาพรวมได้ทันที</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+       <i data-lucide="clipboard-check"></i>
+      </div>
+     </div>
+     <div class="nav-grid">
+      <button id="home-attendance" class="nav-card primary canva-button" type="button"><span><span class="nav-title">เช็คชื่อ</span><span class="nav-desc">บันทึกการเข้าเรียนรายวัน</span></span><span class="nav-icon"><i data-lucide="check-check"></i></span></button>
+      <button id="home-summary" class="nav-card canva-button" type="button"><span><span class="nav-title">สรุปข้อมูล</span><span class="nav-desc">ดูสถิติและเตรียมบันทึก PDF</span></span><span class="nav-icon"><i data-lucide="chart-no-axes-combined"></i></span></button>
+     </div>
+     <div class="section-heading">
+      <div>
+       <h2>เพิ่มรายชื่อนักเรียน</h2>
+       <p class="section-caption">แยกรายชื่อชายและหญิงเพื่อให้ค้นหาได้สะดวก</p>
+      </div>
+     </div>
+     <div class="student-grid">
+      <section class="card canva-card">
+       <div class="gender-head">
+        <span class="gender-mark">ช</span>
+        <div>
+         <h3>เพิ่มนักเรียนชาย</h3>
+         <small id="male-count">0 คน</small>
+        </div>
+       </div>
+       <form id="male-form">
+        <label class="field-label" for="male-name">ชื่อ–นามสกุล</label>
+        <div class="form-row">
+         <input id="male-name" class="field canva-input" type="text" maxlength="80" placeholder="เช่น ธนกร ใจดี" required><button id="male-add" class="btn canva-button" type="submit"><i data-lucide="plus"></i> เพิ่มชื่อ</button>
+        </div>
+       </form>
+       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button id="male-import" class="btn outline canva-button" type="button" title="นำเข้าไฟล์ CSV หรือ TXT รายชื่อสำหรับนักเรียนชาย"><i data-lucide="upload"></i> อิมพอร์ตรายชื่อ</button>
+        <button id="male-clear" class="btn danger-outline canva-button" type="button" title="ล้างรายชื่อนักเรียนชายทั้งหมด" hidden><i data-lucide="trash-2"></i> ล้างทั้งหมด</button>
+       </div>
+       <input id="male-import-file" class="canva-input" type="file" accept=".csv,.txt,text/csv,text/plain" aria-label="เลือกไฟล์รายชื่อนักเรียนชาย" hidden>
+       <ul id="male-list" class="student-list canva-list"></ul>
+      </section>
+      <section class="card canva-card">
+       <div class="gender-head">
+        <span class="gender-mark female">ญ</span>
+        <div>
+         <h3>เพิ่มนักเรียนหญิง</h3>
+         <small id="female-count">0 คน</small>
+        </div>
+       </div>
+       <form id="female-form">
+        <label class="field-label" for="female-name">ชื่อ–นามสกุล</label>
+        <div class="form-row">
+         <input id="female-name" class="field canva-input" type="text" maxlength="80" placeholder="เช่น พิมพ์ชนก รุ่งเรือง" required><button id="female-add" class="btn pink canva-button" type="submit"><i data-lucide="plus"></i> เพิ่มชื่อ</button>
+        </div>
+       </form>
+       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button id="female-import" class="btn outline canva-button" type="button" title="นำเข้าไฟล์ CSV หรือ TXT รายชื่อสำหรับนักเรียนหญิง"><i data-lucide="upload"></i> อิมพอร์ตรายชื่อ</button>
+        <button id="female-clear" class="btn danger-outline canva-button" type="button" title="ล้างรายชื่อนักเรียนหญิงทั้งหมด" hidden><i data-lucide="trash-2"></i> ล้างทั้งหมด</button>
+       </div>
+       <input id="female-import-file" class="canva-input" type="file" accept=".csv,.txt,text/csv,text/plain" aria-label="เลือกไฟล์รายชื่อนักเรียนหญิง" hidden>
+       <ul id="female-list" class="student-list canva-list"></ul>
+      </section>
+     </div>
+    </section>
+
+    <section id="attendance-view" class="canva-section" hidden>
+     <div class="workspace-head">
+      <button class="back canva-button" type="button" data-home><i data-lucide="arrow-left"></i> กลับหน้าแรก</button>
+      <nav class="mode-tabs canva-tabs" aria-label="เลือกหน้า">
+       <button class="active canva-button" type="button" data-mode="attendance">เช็คชื่อ</button><button class="canva-button" type="button" data-mode="summary">สรุปข้อมูล</button>
+      </nav>
+     </div>
+     <div class="page-intro">
+      <p class="eyebrow">DAILY CHECK-IN</p>
+      <h1>เช็คชื่อ</h1>
+      <p class="lead">เลือกเพศและวันที่ แล้วบันทึกสถานะของนักเรียนแต่ละคน</p>
+     </div>
+     <div class="card canva-panel">
+      <div class="controls">
+       <div class="control-group wide">
+        <span class="field-label">รายชื่อนักเรียน</span>
+        <div class="segmented canva-tabs" id="attendance-gender">
+         <button type="button" data-gender="ชาย" class="active canva-button">ชาย</button><button type="button" data-gender="หญิง" class="canva-button">หญิง</button>
+        </div>
+       </div>
+       <div class="control-group">
+        <label class="field-label" for="attendance-week">สัปดาห์</label><input id="attendance-week" class="field canva-input" type="week">
+       </div>
+       <div class="control-group">
+        <label class="field-label" for="attendance-date">วันที่เช็คชื่อ</label><input id="attendance-date" class="field canva-input" type="date">
+       </div>
+      </div>
+      <div class="panel-title">
+       <h2 id="attendance-list-title">รายชื่อนักเรียนชาย</h2>
+       <span id="attendance-count" class="badge canva-tag">0 คน</span>
+      </div>
+      <p class="hint">เลือกสถานะของนักเรียนทุกคนแล้วกด “บันทึก” เพียงครั้งเดียว หากบันทึกวันที่เดิมอีกครั้ง ระบบจะปรับสถานะเดิม</p>
+      <div id="attendance-list" class="attendance-list canva-list"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:17px">
+       <button id="attendance-save" class="btn canva-button" type="button">บันทึก</button>
+      </div>
+     </div>
+    </section>
+
+    <section id="summary-view" class="canva-section" hidden>
+     <div class="workspace-head">
+      <button class="back canva-button" type="button" data-home><i data-lucide="arrow-left"></i> กลับหน้าแรก</button>
+      <nav class="mode-tabs canva-tabs" aria-label="เลือกหน้า">
+       <button class="canva-button" type="button" data-mode="attendance">เช็คชื่อ</button><button class="active canva-button" type="button" data-mode="summary">สรุปข้อมูล</button>
+      </nav>
+     </div>
+     <div class="page-intro">
+      <p class="eyebrow">ATTENDANCE REPORT</p>
+      <h1>สรุปข้อมูล</h1>
+      <p class="lead">ภาพรวมการเข้าเรียนแยกตามเพศและช่วงเวลาที่เลือก</p>
+     </div>
+     <div class="card canva-panel">
+      <div class="controls">
+       <div class="control-group wide">
+        <span class="field-label">เลือกเพศ</span>
+        <div class="segmented canva-tabs" id="summary-gender">
+         <button type="button" data-gender="ชาย" class="active canva-button">ชาย</button><button type="button" data-gender="หญิง" class="canva-button">หญิง</button>
+        </div>
+       </div>
+       <div class="control-group">
+        <label class="field-label" for="summary-period">ช่วงเวลา</label><select id="summary-period" class="field canva-dropdown"><option value="all">ทุกช่วงเวลา</option><option value="week">สัปดาห์</option><option value="date">วันที่</option></select>
+       </div>
+       <div class="control-group" id="summary-week-wrap" hidden>
+        <label class="field-label" for="summary-week">สัปดาห์ที่เลือก</label><input id="summary-week" class="field canva-input" type="week">
+       </div>
+       <div class="control-group" id="summary-date-wrap" hidden>
+        <label class="field-label" for="summary-date">วันที่เลือก</label><input id="summary-date" class="field canva-input" type="date">
+       </div>
+      </div>
+      <div class="print-head">
+       <h1>สรุปการเข้าเรียน</h1>
+       <p id="print-filter"></p>
+      </div>
+      <div class="summary-top">
+       <div>
+        <h2 id="summary-title">สรุปนักเรียนชาย</h2>
+        <p id="summary-subtitle" class="section-caption">ทุกช่วงเวลา</p>
+       </div>
+       <button id="print-button" class="btn canva-button" type="button"><i data-lucide="printer"></i> พิมพ์ / บันทึก PDF</button>
+      </div>
+      <div class="stat-grid">
+       <div class="stat canva-card">
+        <strong id="stat-students">0</strong><span>นักเรียน</span>
+       </div>
+       <div class="stat canva-card">
+        <strong id="stat-present">0</strong><span>มา</span>
+       </div>
+       <div class="stat canva-card">
+        <strong id="stat-absent">0</strong><span>ขาด</span>
+       </div>
+       <div class="stat canva-card">
+        <strong id="stat-late">0</strong><span>สาย</span>
+       </div>
+      </div>
+      <div class="table-scroll">
+       <table class="canva-table">
+        <thead>
+         <tr>
+          <th scope="col">รายชื่อนักเรียน</th>
+          <th scope="col">มา</th>
+          <th scope="col">ขาด</th>
+          <th scope="col">ลา</th>
+          <th scope="col">สาย</th>
+          <th scope="col">รวมที่บันทึก</th>
+         </tr>
+        </thead>
+        <tbody id="summary-body"></tbody>
+       </table>
+      </div>
+      <div id="summary-empty" class="empty" hidden>ยังไม่มีรายชื่อนักเรียนในกลุ่มนี้</div>
+     </div>
+    </section>
+    <p id="notice" class="notice canva-text" role="status" aria-live="polite"></p>
+   </main>
+   <footer class="footer canva-footer">ข้อมูลเชื่อมต่อและบันทึกตรงไปยัง Google Sheets ผ่าน Apps Script Web App · สำหรับ PDF ให้เลือก “บันทึกเป็น PDF” ในหน้าพิมพ์ของเบราว์เซอร์</footer>
+  </div>
+  <script>
+    // วาง Google Apps Script Web App URL ที่นี่ (หรือตั้งค่าผ่านปุ่ม "ตั้งค่า Google Sheet" บนหน้าเว็บ)
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwkzhWFqBC0mWrZUN2Jsuv06Flc1nyJ14NGYud22PEUCLYeesUl36ZFa0xTvcyOoPT/exec";
+    const URL_STORAGE_KEY = "steam_attendance_gsheet_url";
+
+    const state = { records: [], ready: false, mode: "home", attendanceGender: "ชาย", summaryGender: "ชาย", busy: false };
+    const $ = id => document.getElementById(id);
+    const students = () => state.records.filter(r => r.record_type === "student");
+    const attendance = () => state.records.filter(r => r.record_type === "attendance");
+    const today = () => { const d = new Date(), local = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return local.toISOString().slice(0, 10); };
+    function weekFor(dateString) { const d = new Date(dateString + "T12:00:00"); const day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day + 3); const year = d.getFullYear(); const jan4 = new Date(year, 0, 4); const week = 1 + Math.round((d - jan4) / 604800000); return year + "-W" + String(week).padStart(2, "0"); }
+    function weekStart(value) { const [year, week] = value.split("-W").map(Number); const jan4 = new Date(year, 0, 4); const monday = new Date(jan4); monday.setDate(jan4.getDate() - (jan4.getDay() + 6) % 7 + (week - 1) * 7); return new Date(monday.getTime() - monday.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+    function notify(text, error = false) { const el = $("notice"); el.textContent = text; el.classList.toggle("error", error); }
+    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+    function getScriptUrl() {
+      const saved = (localStorage.getItem(URL_STORAGE_KEY) || "").trim();
+      const validSaved = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(saved) ? saved : "";
+      return validSaved || DEFAULT_SCRIPT_URL.trim();
+    }
+
+    function setConnectionStatus(ok, label) {
+      $("sheet-dot").classList.toggle("ok", ok);
+      $("sheet-status-text").textContent = label;
+    }
+
+    async function apiGet() {
+      const url = getScriptUrl();
+      if (!url) throw new Error("NO_URL");
+      const res = await fetch(url + (url.includes("?") ? "&" : "?") + "_t=" + Date.now(), { method: "GET", redirect: "follow" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    }
+
+    async function apiPost(payload) {
+      const url = getScriptUrl();
+      if (!url) throw new Error("NO_URL");
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    }
+
+    function applyRecords(records) {
+      state.records = Array.isArray(records) ? records : [];
+      renderHome();
+      if (state.mode === "attendance") renderAttendance();
+      if (state.mode === "summary") renderSummary();
+    }
+
+    async function loadFromSheet(showMessage = false) {
+      const url = getScriptUrl();
+      $("sheet-url-input").value = url;
+      if (!url) {
+        state.ready = false;
+        setConnectionStatus(false, "ยังไม่ได้ใส่ลิงก์ Google Sheet");
+        $("sheet-config-panel").hidden = false;
+        notify("กรุณาใส่ Web App URL ของ Google Apps Script ที่ปุ่มตั้งค่าด้านบน", true);
+        return false;
+      }
+      setConnectionStatus(false, "กำลังโหลดข้อมูล...");
+      try {
+        const data = await apiGet();
+        if (!data || !data.isOk) {
+          state.ready = false;
+          setConnectionStatus(false, "เชื่อมต่อไม่สำเร็จ");
+          notify("เชื่อมต่อ Google Sheet ไม่สำเร็จ: " + (data?.error || "ตรวจสอบสิทธิ์ Web App เป็น Anyone"), true);
+          return false;
+        }
+        state.ready = true;
+        setConnectionStatus(true, "เชื่อมต่อ Google Sheet แล้ว");
+        $("sheet-config-panel").hidden = true;
+        applyRecords(data.records);
+        if (showMessage) notify("โหลดข้อมูลจาก Google Sheet สำเร็จ (" + state.records.length + " รายการ)");
+        return true;
+      } catch (err) {
+        state.ready = false;
+        setConnectionStatus(false, "เชื่อมต่อไม่สำเร็จ");
+        notify("ไม่สามารถเชื่อมต่อ Google Sheet ได้ กรุณาตรวจสอบ Web App URL", true);
+        return false;
+      }
+    }
+
+    function show(mode) {
+      state.mode = mode;
+      ["home", "attendance", "summary"].forEach(v => $(v + "-view").hidden = v !== mode);
+      notify("");
+      if (mode === "attendance") renderAttendance();
+      if (mode === "summary") renderSummary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHome() {
+      for (const [gender, prefix] of [["ชาย", "male"], ["หญิง", "female"]]) {
+        const items = students().filter(s => s.gender === gender).sort((a, b) => a.student_name.localeCompare(b.student_name, "th"));
+        $(prefix + "-count").textContent = items.length + " คน";
+        $(prefix + "-clear").hidden = items.length === 0;
+        $(prefix + "-list").innerHTML = items.length
+          ? items.map(s => `<li><span>${esc(s.student_name)}</span><button type="button" class="del-chip" data-delete-student="${esc(s.student_id)}" data-student-name="${esc(s.student_name)}" title="ลบ ${esc(s.student_name)}" aria-label="ลบ ${esc(s.student_name)}">×</button></li>`).join("")
+          : '<li class="empty-small">ยังไม่มีรายชื่อ</li>';
+      }
+    }
+
+    function renderAttendance() {
+      const gender = state.attendanceGender, date = $("attendance-date").value;
+      const items = students().filter(s => s.gender === gender).sort((a, b) => a.student_name.localeCompare(b.student_name, "th"));
+      $("attendance-list-title").textContent = "รายชื่อนักเรียน" + gender;
+      $("attendance-count").textContent = items.length + " คน";
+      $("attendance-list").innerHTML = items.length ? items.map(s => {
+        const found = attendance().find(a => a.student_id === s.student_id && a.attendance_date === date);
+        return `<div class="attendance-row canva-card"><div class="person"><span class="avatar ${gender === "หญิง" ? "female" : ""}">${gender === "ชาย" ? "ช" : "ญ"}</span><span class="person-name">${esc(s.student_name)}</span></div><div class="row-actions"><label class="field-label" for="status-${esc(s.student_id)}" style="margin:0">สถานะ</label><select id="status-${esc(s.student_id)}" class="field canva-dropdown"><option value="">เลือกสถานะ</option>${["มา", "ขาด", "ลา", "สาย"].map(v => `<option value="${v}" ${found?.status === v ? "selected" : ""}>${v}</option>`).join("")}</select></div></div>`;
+      }).join("") : '<div class="empty">ยังไม่มีรายชื่อนักเรียนกลุ่มนี้ กลับหน้าแรกเพื่อเพิ่มรายชื่อ</div>';
+    }
+
+    function filteredAttendance() {
+      const period = $("summary-period").value;
+      return attendance().filter(a => {
+        if (period === "date") return $("summary-date").value && a.attendance_date === $("summary-date").value;
+        if (period === "week") return $("summary-week").value && weekFor(a.attendance_date) === $("summary-week").value;
+        return true;
+      });
+    }
+
+    function renderSummary() {
+      const gender = state.summaryGender, items = students().filter(s => s.gender === gender).sort((a, b) => a.student_name.localeCompare(b.student_name, "th"));
+      const logs = filteredAttendance();
+      const period = $("summary-period").value;
+      const label = period === "all" ? "ทุกช่วงเวลา" : period === "date" ? "วันที่ " + ($("summary-date").value || "ยังไม่ได้เลือก") : "สัปดาห์ " + ($("summary-week").value || "ยังไม่ได้เลือก");
+      $("summary-title").textContent = "สรุปนักเรียน" + gender;
+      $("summary-subtitle").textContent = label;
+      $("print-filter").textContent = "นักเรียน" + gender + " · " + label;
+      const totals = { มา: 0, ขาด: 0, ลา: 0, สาย: 0 };
+      $("summary-body").innerHTML = items.map(s => {
+        const counts = { มา: 0, ขาด: 0, ลา: 0, สาย: 0 };
+        logs.filter(a => a.student_id === s.student_id).forEach(a => {
+          if (a.status in counts) { counts[a.status]++; totals[a.status]++; }
+        });
+        return `<tr><td>${esc(s.student_name)}</td><td>${counts["มา"]}</td><td>${counts["ขาด"]}</td><td>${counts["ลา"]}</td><td>${counts["สาย"]}</td><td>${Object.values(counts).reduce((a, b) => a + b, 0)}</td></tr>`;
+      }).join("");
+      $("summary-empty").hidden = items.length > 0;
+      $("stat-students").textContent = items.length;
+      $("stat-present").textContent = totals["มา"];
+      $("stat-absent").textContent = totals["ขาด"];
+      $("stat-late").textContent = totals["สาย"];
+    }
+
+    async function addStudent(event, gender, prefix) {
+      event.preventDefault();
+      const input = $(prefix + "-name"), button = $(prefix + "-add"), name = input.value.trim().replace(/\s+/g, " ");
+      if (!name) { notify("กรุณากรอกชื่อ–นามสกุล", true); input.focus(); return; }
+      if (students().some(s => s.gender === gender && s.student_name.toLocaleLowerCase("th") === name.toLocaleLowerCase("th"))) {
+        notify("มีชื่อนี้ในรายชื่อนักเรียน" + gender + "แล้ว", true);
+        return;
+      }
+      if (!state.ready) { notify("ยังไม่ได้เชื่อมต่อ Google Sheet กรุณาตั้งค่า Web App URL ก่อน", true); return; }
+      if (state.busy) return;
+      state.busy = true;
+      button.disabled = true;
+      button.textContent = "กำลังบันทึก...";
+      try {
+        const now = new Date().toISOString();
+        const record = { record_type: "student", student_id: crypto.randomUUID(), student_name: name, gender, attendance_date: "", status: "", created_at: now, updated_at: now };
+        const result = await apiPost({ action: "create", record });
+        if (result.isOk) {
+          input.value = "";
+          applyRecords(result.records);
+          notify("เพิ่มรายชื่อนักเรียน" + gender + "ลง Google Sheet สำเร็จ");
+        } else {
+          notify("บันทึกรายชื่อไม่สำเร็จ: " + (result.error || "กรุณาลองใหม่"), true);
+        }
+      } catch (e) {
+        notify("บันทึกรายชื่อไม่สำเร็จ กรุณาลองใหม่", true);
+      } finally {
+        button.disabled = false;
+        button.innerHTML = '<i data-lucide="plus"></i> เพิ่มชื่อ';
+        lucide.createIcons();
+        state.busy = false;
+      }
+    }
+
+    async function saveAttendance() {
+      if (state.busy) return;
+      const date = $("attendance-date").value, button = $("attendance-save");
+      if (!date || Number.isNaN(new Date(date + "T12:00:00").getTime())) { notify("กรุณาเลือกวันที่ที่ถูกต้อง", true); return; }
+      const items = students().filter(s => s.gender === state.attendanceGender);
+      if (!items.length) { notify("ยังไม่มีรายชื่อนักเรียนกลุ่มนี้", true); return; }
+      const entries = items.map(student => ({ student, status: $("status-" + student.student_id)?.value }));
+      if (entries.some(e => !["มา", "ขาด", "ลา", "สาย"].includes(e.status))) {
+        notify("กรุณาเลือกสถานะของนักเรียนทุกคนก่อนบันทึก", true);
+        return;
+      }
+      if (!state.ready) { notify("ยังไม่ได้เชื่อมต่อ Google Sheet กรุณาตั้งค่า Web App URL ก่อน", true); return; }
+
+      state.busy = true;
+      button.disabled = true;
+      button.textContent = "กำลังบันทึก...";
+      $("attendance-date").disabled = true;
+      $("attendance-week").disabled = true;
+      $("attendance-gender").querySelectorAll("button").forEach(b => b.disabled = true);
+      $("attendance-list").querySelectorAll("select").forEach(s => s.disabled = true);
+
+      try {
+        const previous = attendance();
+        const recordsToSave = entries.map(({ student, status }) => {
+          const existing = previous.find(a => a.student_id === student.student_id && a.attendance_date === date);
+          const now = new Date().toISOString();
+          return existing
+            ? { ...existing, status, updated_at: now }
+            : { record_type: "attendance", student_id: student.student_id, student_name: student.student_name, gender: student.gender, attendance_date: date, status, created_at: now, updated_at: now };
+        });
+        const result = await apiPost({ action: "upsertAttendance", records: recordsToSave });
+        if (result.isOk) {
+          applyRecords(result.records);
+          notify("บันทึกการเช็คชื่อลง Google Sheet สำเร็จ " + entries.length + " คน");
+        } else {
+          notify("บันทึกการเช็คชื่อไม่สำเร็จ: " + (result.error || "กรุณาลองอีกครั้ง"), true);
+        }
+      } catch (e) {
+        notify("บันทึกการเช็คชื่อไม่สำเร็จ กรุณาลองอีกครั้ง", true);
+      } finally {
+        state.busy = false;
+        button.disabled = false;
+        button.textContent = "บันทึก";
+        $("attendance-date").disabled = false;
+        $("attendance-week").disabled = false;
+        $("attendance-gender").querySelectorAll("button").forEach(b => b.disabled = false);
+        $("attendance-list").querySelectorAll("select").forEach(s => s.disabled = false);
+      }
+    }
+
+    function detectDelimiter(text) {
+      const sample = text.split(/\r?\n/).filter(l => l.trim()).slice(0, 5);
+      const candidates = [",", "\t", ";"];
+      let best = ",", bestScore = 0;
+      for (const delim of candidates) {
+        const counts = sample.map(line => line.split(delim).length);
+        const multi = counts.filter(c => c > 1).length;
+        const score = multi * 100 + counts.reduce((a, b) => a + b, 0);
+        if (multi > 0 && score > bestScore) { best = delim; bestScore = score; }
+      }
+      return best;
+    }
+
+    function parseCsv(text) {
+      const delim = detectDelimiter(text);
+      const rows = []; let row = [], cell = "", quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (c === '"') { if (quoted && text[i + 1] === '"') { cell += '"'; i++; } else quoted = !quoted; }
+        else if (c === delim && !quoted) { row.push(cell.trim()); cell = ""; }
+        else if ((c === "\n" || c === "\r") && !quoted) { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell.trim()); if (row.some(Boolean)) rows.push(row); row = []; cell = ""; }
+        else cell += c;
+      }
+      if (quoted) throw new Error("invalid csv");
+      row.push(cell.trim());
+      if (row.some(Boolean)) rows.push(row);
+      return rows;
+    }
+
+    async function readTextSmart(file) {
+      const buf = await file.arrayBuffer();
+      try {
+        return new TextDecoder("utf-8", { fatal: true }).decode(buf);
+      } catch {
+        return new TextDecoder("windows-874").decode(buf);
+      }
+    }
+
+    function extractNamesFromRows(rows) {
+      const norm = v => String(v || "").trim().replace(/\s+/g, " ").toLowerCase();
+      const compact = v => norm(v).replace(/[\s\-–—_.:()]/g, "");
+      const headerRow = rows[0].map(norm);
+      const headerCompact = rows[0].map(compact);
+
+      const fullNameKeys = ["ชื่อนามสกุล", "ชื่อสกุล", "ชื่อนักเรียน", "ชื่อผู้เรียน", "รายชื่อนักเรียน", "รายชื่อ", "fullname", "studentname", "name"];
+      const firstNameKeys = ["ชื่อ", "ชื่อจริง", "firstname", "fname"];
+      const lastNameKeys = ["นามสกุล", "สกุล", "lastname", "surname", "lname"];
+      const prefixKeys = ["คำนำหน้า", "คำนำหน้าชื่อ", "prefix", "title"];
+      const metaHeaderKeys = ["ลำดับ", "ลำดับที่", "เลขที่", "ที่", "no", "number", "id", "รหัส", "รหัสนักเรียน", "เพศ", "gender", "ชั้น", "ห้อง", "หมายเหตุ"];
+
+      let fullCol = headerCompact.findIndex(h => fullNameKeys.includes(h) || h.includes("ชื่อสกุล") || h.includes("ชื่อนามสกุล") || h.includes("รายชื่อ"));
+      let firstCol = headerCompact.findIndex(h => firstNameKeys.includes(h));
+      let lastCol = headerCompact.findIndex(h => lastNameKeys.includes(h));
+      let prefixCol = headerCompact.findIndex(h => prefixKeys.includes(h));
+
+      const looksLikeHeader = fullCol >= 0 || firstCol >= 0 || headerCompact.some(h => metaHeaderKeys.includes(h));
+      const dataRows = looksLikeHeader ? rows.slice(1) : rows;
+      if (!dataRows.length) return [];
+
+      const isPureNumber = v => /^\d+([.,]\d+)?$/.test(String(v || "").trim());
+      const isGenderToken = v => ["ชาย", "หญิง", "ช", "ญ", "male", "female", "m", "f"].includes(norm(v));
+
+      let pickCols = [];
+      if (fullCol >= 0) {
+        pickCols = [fullCol];
+      } else if (firstCol >= 0 && lastCol >= 0) {
+        pickCols = prefixCol >= 0 ? [prefixCol, firstCol, lastCol] : [firstCol, lastCol];
+      } else if (firstCol >= 0) {
+        pickCols = [firstCol];
+      } else {
+        // เลือกคอลัมน์แรกที่มีข้อความชื่อจริง (ไม่ใช่คอลัมน์ตัวเลขลำดับ หรือเพศ)
+        const colCount = Math.max(...dataRows.map(r => r.length));
+        let fallbackCol = 0;
+        for (let c = 0; c < colCount; c++) {
+          const vals = dataRows.map(r => (r[c] || "").trim()).filter(Boolean);
+          if (!vals.length) continue;
+          const nonMeta = vals.filter(v => !isPureNumber(v) && !isGenderToken(v));
+          if (nonMeta.length > vals.length * 0.5) { fallbackCol = c; break; }
+        }
+        pickCols = [fallbackCol];
+      }
+
+      return dataRows.map(row => {
+        const joined = pickCols.map(c => (row[c] || "").trim()).filter(Boolean).join(" ").replace(/\s+/g, " ");
+        return isPureNumber(joined) ? "" : joined;
+      });
+    }
+
+    for (const [prefix, gender] of [["male", "ชาย"], ["female", "หญิง"]]) {
+      $(prefix + "-import").onclick = () => $(prefix + "-import-file").click();
+      $(prefix + "-import-file").addEventListener("change", async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const button = $(prefix + "-import");
+        try {
+          if (!state.ready) { notify("ยังไม่ได้เชื่อมต่อ Google Sheet กรุณาตั้งค่า Web App URL ก่อน", true); return; }
+          if (state.busy) return;
+          const text = (await readTextSmart(file)).replace(/^\uFEFF/, "");
+          const rows = parseCsv(text);
+          if (!rows.length) { notify("ไฟล์ไม่มีรายชื่อ", true); return; }
+          const extracted = extractNamesFromRows(rows);
+          const entries = [];
+          const seen = new Set(students().filter(s => s.gender === gender).map(s => s.student_name.toLocaleLowerCase("th")));
+          let skipped = 0;
+          for (const name of extracted) {
+            const key = name.toLocaleLowerCase("th");
+            if (!name || name.length > 80 || seen.has(key)) { skipped++; continue; }
+            seen.add(key);
+            entries.push(name);
+          }
+          if (!entries.length) {
+            notify("ไม่พบรายชื่อใหม่ที่ถูกต้อง ใช้ไฟล์ CSV หรือ TXT คอลัมน์ชื่อ" + (skipped ? " · ข้าม " + skipped + " รายการ" : ""), true);
+            return;
+          }
+          state.busy = true;
+          button.disabled = true;
+          button.textContent = "กำลังนำเข้า " + entries.length + " คน...";
+          const now = new Date().toISOString();
+          const payloadRecords = entries.map(name => ({
+            record_type: "student",
+            student_id: crypto.randomUUID(),
+            student_name: name,
+            gender,
+            attendance_date: "",
+            status: "",
+            created_at: now,
+            updated_at: now
+          }));
+          const result = await apiPost({ action: "batchCreate", records: payloadRecords });
+          if (result.isOk) {
+            applyRecords(result.records);
+            notify("นำเข้ารายชื่อนักเรียน" + gender + "สำเร็จ " + entries.length + " คน" + (skipped ? " · ข้าม " + skipped + " รายการ" : ""));
+          } else {
+            notify("นำเข้ารายชื่อไม่สำเร็จ: " + (result.error || "กรุณาลองใหม่"), true);
+          }
+        } catch (err) {
+          notify("อ่านไฟล์ไม่สำเร็จ กรุณาใช้ CSV หรือ TXT คอลัมน์ชื่อ", true);
+        } finally {
+          state.busy = false;
+          button.disabled = false;
+          button.innerHTML = '<i data-lucide="upload"></i> อิมพอร์ตรายชื่อ';
+          e.target.value = "";
+          lucide.createIcons();
+        }
+      });
+    }
+
+    $("toggle-sheet-config").onclick = () => { $("sheet-config-panel").hidden = !$("sheet-config-panel").hidden; };
+    $("sheet-config-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const val = $("sheet-url-input").value.trim();
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(val)) {
+        notify("URL ต้องเป็น Web App URL ที่ขึ้นต้นด้วย https://script.google.com/macros/s/... และลงท้ายด้วย /exec", true);
+        return;
+      }
+      localStorage.setItem(URL_STORAGE_KEY, val);
+      await loadFromSheet(true);
+    });
+    $("sheet-url-refresh").onclick = () => loadFromSheet(true);
+
+    $("home-attendance").onclick = () => show("attendance");
+    $("home-summary").onclick = () => show("summary");
+    document.querySelectorAll("[data-home]").forEach(b => b.onclick = () => show("home"));
+    document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => show(b.dataset.mode));
+    async function deleteStudent(studentId, studentName, button) {
+      if (state.busy || !studentId) return;
+      if (!state.ready) { notify("ยังไม่ได้เชื่อมต่อ Google Sheet กรุณาตั้งค่า Web App URL ก่อน", true); return; }
+      if (!confirm(`ต้องการลบรายชื่อ "${studentName}" และประวัติเช็คชื่อของคนนี้ใช่หรือไม่?`)) return;
+      state.busy = true;
+      if (button) button.disabled = true;
+      notify("กำลังลบรายชื่อ...");
+      try {
+        const result = await apiPost({ action: "deleteStudent", student_id: studentId });
+        if (result.isOk) {
+          applyRecords(result.records);
+          notify(`ลบรายชื่อ "${studentName}" ออกจาก Google Sheet สำเร็จ`);
+        } else if (String(result.error || "").includes("Unknown action")) {
+          notify("กรุณาอัปเดต Code.gs ใน Google Apps Script เป็นเวอร์ชันล่าสุดก่อนจึงจะลบผ่านเว็บได้", true);
+        } else {
+          notify("ลบรายชื่อไม่สำเร็จ: " + (result.error || "กรุณาลองใหม่"), true);
+        }
+      } catch (e) {
+        notify("ลบรายชื่อไม่สำเร็จ กรุณาลองใหม่", true);
+      } finally {
+        state.busy = false;
+        if (button) button.disabled = false;
+      }
+    }
+
+    async function clearGenderStudents(gender, prefix) {
+      if (state.busy) return;
+      if (!state.ready) { notify("ยังไม่ได้เชื่อมต่อ Google Sheet กรุณาตั้งค่า Web App URL ก่อน", true); return; }
+      const count = students().filter(s => s.gender === gender).length;
+      if (!count) return;
+      if (!confirm(`ต้องการล้างรายชื่อนักเรียน${gender}ทั้งหมด (${count} คน) และประวัติเช็คชื่อของกลุ่มนี้ใช่หรือไม่?`)) return;
+      const button = $(prefix + "-clear");
+      state.busy = true;
+      button.disabled = true;
+      button.textContent = "กำลังล้าง...";
+      try {
+        const result = await apiPost({ action: "clearGenderStudents", gender });
+        if (result.isOk) {
+          applyRecords(result.records);
+          notify(`ล้างรายชื่อนักเรียน${gender}ออกจาก Google Sheet สำเร็จ`);
+        } else if (String(result.error || "").includes("Unknown action")) {
+          notify("กรุณาอัปเดต Code.gs ใน Google Apps Script เป็นเวอร์ชันล่าสุดก่อนจึงจะล้างข้อมูลผ่านเว็บได้", true);
+        } else {
+          notify("ล้างรายชื่อไม่สำเร็จ: " + (result.error || "กรุณาลองใหม่"), true);
+        }
+      } catch (e) {
+        notify("ล้างรายชื่อไม่สำเร็จ กรุณาลองใหม่", true);
+      } finally {
+        state.busy = false;
+        button.disabled = false;
+        button.innerHTML = '<i data-lucide="trash-2"></i> ล้างทั้งหมด';
+        lucide.createIcons();
+      }
+    }
+
+    $("male-form").addEventListener("submit", e => addStudent(e, "ชาย", "male"));
+    $("female-form").addEventListener("submit", e => addStudent(e, "หญิง", "female"));
+    $("male-clear").addEventListener("click", () => clearGenderStudents("ชาย", "male"));
+    $("female-clear").addEventListener("click", () => clearGenderStudents("หญิง", "female"));
+    for (const prefix of ["male", "female"]) {
+      $(prefix + "-list").addEventListener("click", e => {
+        const btn = e.target.closest("[data-delete-student]");
+        if (!btn) return;
+        deleteStudent(btn.dataset.deleteStudent, btn.dataset.studentName || "", btn);
+      });
+    }
+    for (const mode of ["attendance", "summary"]) {
+      $(mode + "-gender").addEventListener("click", e => {
+        const b = e.target.closest("[data-gender]");
+        if (!b) return;
+        state[mode + "Gender"] = b.dataset.gender;
+        $(mode + "-gender").querySelectorAll("button").forEach(x => {
+          x.classList.toggle("active", x === b);
+          x.classList.toggle("female", x === b && b.dataset.gender === "หญิง");
+        });
+        mode === "attendance" ? renderAttendance() : renderSummary();
+      });
+    }
+    $("attendance-save").addEventListener("click", saveAttendance);
+    $("attendance-date").addEventListener("change", () => { const date = $("attendance-date").value; if (date) $("attendance-week").value = weekFor(date); renderAttendance(); });
+    $("attendance-week").addEventListener("change", () => { const week = $("attendance-week").value; if (week) $("attendance-date").value = weekStart(week); renderAttendance(); });
+    $("summary-period").addEventListener("change", () => { const p = $("summary-period").value; $("summary-week-wrap").hidden = p !== "week"; $("summary-date-wrap").hidden = p !== "date"; renderSummary(); });
+    $("summary-week").addEventListener("change", renderSummary);
+    $("summary-date").addEventListener("change", renderSummary);
+    $("print-button").onclick = () => {
+      if (!students().some(s => s.gender === state.summaryGender)) { notify("ยังไม่มีรายชื่อสำหรับจัดทำสรุป PDF", true); return; }
+      notify("กำลังเปิดหน้าพิมพ์ โปรดเลือก “บันทึกเป็น PDF” ในหน้าพิมพ์ของเบราว์เซอร์");
+      window.print();
+    };
+
+    $("attendance-date").value = today();
+    $("attendance-week").value = weekFor(today());
+    $("summary-date").value = today();
+    $("summary-week").value = weekFor(today());
+    lucide.createIcons();
+    renderHome();
+    loadFromSheet(false);
+  </script>
+ </body>
+</html>
